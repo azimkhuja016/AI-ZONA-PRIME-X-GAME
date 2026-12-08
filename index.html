@@ -890,10 +890,10 @@ function nextQuestion() {
 
 async function shareResult() {
  const message =
-  💎 THE AI CHALLENGE\n +
-  AI_ZONA.PRIME.X sinovida natijam: ${state.score}/15\n +
-  ${getRank(state.score)[0]}\n +
-  Siz ham bilimingizni sinab ko‘ring!;
+  '💎 THE AI CHALLENGE\n' +
+  'AI_ZONA.PRIME.X sinovida natijam: ${state.score}/15\n' +
+  '${getRank(state.score)[0]}\n' +
+  'Siz ham bilimingizni sinab ko‘ring!';
 
  const url = window.location.href;
  const shareText = ${message}\n${url};

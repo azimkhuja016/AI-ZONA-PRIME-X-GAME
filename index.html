@@ -791,11 +791,10 @@ function renderQuestion() {
  const q = questions[state.index];
  state.answered = false;
 
- getElement("questionCount").textContent =
+getElement("questionCount").textContent =
   SAVOL ${state.index + 1} / ${questions.length};
-
 getElement("scoreLabel").textContent = BALL: ${state.score};
- getElement("progressFill").style.width =
+getElement("progressFill").style.width =
   ${((state.index + 1) / questions.length) * 100}%;
  getElement("category").textContent = q.category;
  getElement("questionText").textContent = q.question;

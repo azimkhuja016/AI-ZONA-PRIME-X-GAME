@@ -5,313 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090d">
 <title>THE AI CHALLENGE | AI_ZONA.PRIME.X</title>
-
 <style>
-:root {
-  --bg: #08090d;
-  --panel: #141620;
-  --panel2: #1b1e2a;
-  --red: #ed2945;
-  --red2: #ff5268;
-  --silver: #e4e8f0;
-  --muted: #9298a8;
-  --line: rgba(255,255,255,.1);
-  --green: #35d69a;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(237,41,69,.15), transparent 35%),
-    var(--bg);
-  color: var(--silver);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.app {
-  width: min(740px, 92%);
-  margin: auto;
-  padding: 20px 0 45px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  color: var(--red);
-  border: 1px solid var(--red);
-  transform: rotate(45deg);
-  box-shadow: 0 0 18px rgba(237,41,69,.2);
-}
-
-.brand-mark span {
-  transform: rotate(-45deg);
-  font-size: 20px;
-}
-
-.brand-name {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.brand-name span {
-  display: block;
-  color: var(--red);
-  font-size: 10px;
-  margin-top: 4px;
-  letter-spacing: 2px;
-}
-
-.header-tag {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
-
-.screen {
-  display: none;
-  padding-top: 30px;
-}
-
-.screen.active {
-  display: block;
-}
-
-.hero {
-  text-align: center;
-  padding: 25px 0 28px;
-}
-
-.diamond {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 28px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--red);
-  transform: rotate(45deg);
-  box-shadow:
-    0 0 18px rgba(237,41,69,.3),
-    inset 0 0 18px rgba(237,41,69,.12);
-  animation: float 3s ease-in-out infinite;
-}
-
-.diamond span {
-  transform: rotate(-45deg);
-  color: var(--silver);
-  font-size: 34px;
-  text-shadow: 0 0 15px var(--red);
-}
-
-@keyframes float {
-  0%, 100% { transform: rotate(45deg) translateY(0); }
-  50% { transform: rotate(45deg) translateY(-7px); }
-}
-
-.eyebrow {
-  color: var(--red2);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 14px;
-}
-
-h1 {
-  font-size: clamp(32px, 8vw, 56px);
-  line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-}
-
-h1 span {
-  display: block;
-  color: var(--red);
-}
-
-.subtitle {
-  max-width: 500px;
-  margin: 18px auto 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 25px 0;
-}
-
-.info-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 8px;
-  text-align: center;
-}
-
-.info-card strong {
-  display: block;
-  color: var(--red2);
-  font-size: 22px;
-  margin-bottom: 6px;
-}
-
-.info-card span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.section-title {
-  font-size: 13px;
-  letter-spacing: 1.5px;
-  margin-bottom: 12px;
-}
-
-.rules {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 20px;
-}
-
-.rule {
-  display: flex;
-  gap: 10px;
-  color: #c5c9d3;
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 10px 0;
-}
-
-.rule b {
-  color: var(--red2);
-}
-
-.primary-btn {
-  width: 100%;
-  border: 0;
-  border-radius: 10px;
-  padding: 17px;
-  background: linear-gradient(100deg, #b81732, var(--red), #ff5268);
-  color: white;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  box-shadow: 0 8px 25px rgba(237,41,69,.2);
-}
-
-.primary-btn:active {
-  transform: scale(.98);
-}
-
-.secondary-btn {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 15px;
-  background: var(--panel);
-  color: var(--silver);
-  font-weight: bold;
-  margin-top: 10px;
-}
-footer {
-  text-align: center;
-  color: #626879;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  padding-top: 28px;
-}
-
-@media (max-width: 420px) {
-  .header-tag {
-    font-size: 8px;
-  }
-
-  .info-grid {
-    gap: 6px;
-  }
-
-  .info-card {
-    padding: 13px 5px;
-  }
-
-  .info-card strong {
-    font-size: 19px;
-  }
-}
+:root{--bg:#08090d;--panel:#141620;--panel2:#1b1e2a;--red:#ed2945;--red2:#ff5268;--silver:#e4e8f0;--muted:#9298a8;--line:rgba(255,255,255,.1);--green:#35d69a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,rgba(237,41,69,.15),transparent 35%),var(--bg);color:var(--silver);font-family:Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{width:min(740px,92%);margin:auto;padding:20px 0 45px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;color:var(--red);border:1px solid var(--red);transform:rotate(45deg);box-shadow:0 0 18px rgba(237,41,69,.2)}
+.brand-mark span{transform:rotate(-45deg);font-size:20px}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:1.5px}
+.brand-name span{display:block;color:var(--red);font-size:10px;margin-top:4px;letter-spacing:2px}
+.header-tag{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.screen{display:none;padding-top:30px}.screen.active{display:block}
+.hero{text-align:center;padding:25px 0 28px}
+.diamond{width:72px;height:72px;margin:0 auto 28px;display:grid;place-items:center;border:2px solid var(--red);transform:rotate(45deg);box-shadow:0 0 18px rgba(237,41,69,.3),inset 0 0 18px rgba(237,41,69,.12);animation:float 3s ease-in-out infinite}
+.diamond span{transform:rotate(-45deg);color:var(--silver);font-size:34px;text-shadow:0 0 15px var(--red)}
+@keyframes float{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(-7px)}}
+.eyebrow{color:var(--red2);font-size:11px;font-weight:bold;letter-spacing:3px;margin-bottom:14px}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.05;font-weight:900;letter-spacing:-1.5px}
+h1 span{display:block;color:var(--red)}
+.subtitle{max-width:500px;margin:18px auto 0;color:var(--muted);font-size:14px;line-height:1.7}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center}
+.info-card strong{display:block;color:var(--red2);font-size:22px;margin-bottom:6px}
+.info-card span{color:var(--muted);font-size:10px}
+.section-title{font-size:13px;letter-spacing:1.5px;margin-bottom:12px}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+.rule{display:flex;gap:10px;color:#c5c9d3;font-size:13px;line-height:1.5;margin:10px 0}
+.rule b{color:var(--red2)}
+.primary-btn{width:100%;border:0;border-radius:10px;padding:17px;background:linear-gradient(100deg,#b81732,var(--red),#ff5268);color:white;font-size:14px;font-weight:900;letter-spacing:1.5px;box-shadow:0 8px 25px rgba(237,41,69,.2)}
+.primary-btn:active{transform:scale(.98)}
+.secondary-btn{width:100%;border:1px solid var(--line);border-radius:10px;padding:15px;background:var(--panel);color:var(--silver);font-weight:bold;margin-top:10px}
+footer{text-align:center;color:#626879;font-size:10px;letter-spacing:1.5px;padding-top:28px}
+.row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:bold;margin:20px 0 12px}
+.progress-track{height:6px;background:var(--panel2);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));transition:width .3s ease}
+.question-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}
+.category-label{color:var(--red2);font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:15px}
+.question-card h2{font-size:19px;line-height:1.5;margin-bottom:20px}
+.options{display:grid;gap:10px}
+.option-btn{width:100%;text-align:left;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--silver);font-size:13px;line-height:1.5}
+.option-btn.correct{border-color:var(--green);background:rgba(53,214,154,.12)}
+.option-btn.wrong{border-color:var(--red);background:rgba(237,41,69,.12)}
+.option-btn:disabled{cursor:default;opacity:1}
+.explanation{display:none;margin-top:17px;padding:14px;border-left:3px solid var(--red);background:rgba(237,41,69,.07);color:#c5c9d3;font-size:12px;line-height:1.6}
+.explanation.show{display:block}
+.primary-btn:disabled{opacity:.4;cursor:not-allowed}
+.result-card{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px 18px;margin-bottom:20px}
+.score-circle{width:155px;height:155px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:conic-gradient(var(--red) 0deg,#292c39 0deg);position:relative}
+.score-circle::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
+.score-circle div{position:relative;display:grid;gap:5px}
+.score-circle strong{font-size:42px}
+.score-circle span{color:var(--muted);font-size:10px}
+.result-card h2{color:var(--red2);font-size:22px;margin-bottom:10px}
+.result-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.result-stats div{background:var(--panel2);border-radius:10px;padding:15px}
+.result-stats strong{display:block;font-size:24px;margin-bottom:5px}
+.result-stats span{color:var(--muted);font-size:10px}
+@media(max-width:420px){.header-tag{font-size:8px}.info-grid{gap:6px}.info-card{padding:13px 5px}.info-card strong{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="app">
- <header>
+<header>
   <div class="brand">
     <div class="brand-mark"><span>◆</span></div>
-    <div class="brand-name">
-      AI_ZONA.PRIME.X
-      <span>INTELLIGENCE LAB</span>
-    </div>
+    <div class="brand-name">AI_ZONA.PRIME.X<span>INTELLIGENCE LAB</span></div>
   </div>
   <div class="header-tag">KNOWLEDGE • LOGIC • AI</div>
 </header>
-
 <main>
 <section id="home" class="screen active">
   <div class="hero">
     <div class="diamond"><span>◆</span></div>
     <div class="eyebrow">INSON vs SUN’IY INTELLEKT</div>
     <h1>THE AI <span>CHALLENGE</span></h1>
-    <p class="subtitle">
-      Sun’iy intellekt olamining murakkab savollariga javob toping.
-      Bilimingiz va mantiqiy fikrlashingizni sinab ko‘ring.
-    </p>
+    <p class="subtitle">Sun’iy intellekt olamining murakkab savollariga javob toping. Bilimingiz va mantiqiy fikrlashingizni sinab ko‘ring.</p>
   </div>
-
   <div class="info-grid">
-    <div class="info-card">
-      <strong>15</strong>
-      <span>MURAKKAB SAVOL</span>
-    </div>
-    <div class="info-card">
-      <strong>4</strong>
-      <span>JAVOB VARIANTI</span>
-    </div>
-    <div class="info-card">
-      <strong>∞</strong>
-      <span>VAQT CHEGARASIZ</span>
-    </div>
+    <div class="info-card"><strong>15</strong><span>MURAKKAB SAVOL</span></div>
+    <div class="info-card"><strong>4</strong><span>JAVOB VARIANTI</span></div>
+    <div class="info-card"><strong>∞</strong><span>VAQT CHEGARASIZ</span></div>
   </div>
-
   <div class="rules">
     <div class="section-title">O‘YIN QOIDALARI</div>
     <div class="rule"><b>01</b><span>Jami 15 ta savol beriladi.</span></div>
@@ -320,641 +98,113 @@ footer {
     <div class="rule"><b>04</b><span>Javobdan so‘ng to‘g‘ri javob va izoh ko‘rsatiladi.</span></div>
     <div class="rule"><b>05</b><span>O‘yin yakunida natijangiz va darajangiz aniqlanadi.</span></div>
   </div>
-
   <button class="primary-btn" id="startBtn">SINOVNI BOSHLASH →</button>
 </section>
-
 <section id="quiz" class="screen">
   <div class="eyebrow">THE AI CHALLENGE</div>
-  <div class="row">
-    <div id="questionCount">SAVOL 1 / 15</div>
-    <div id="scoreLabel">BALL: 0</div>
-  </div>
-
-  <div class="progress-track">
-    <div id="progressFill" class="progress-fill"></div>
-  </div>
-
+  <div class="row"><div id="questionCount">SAVOL 1 / 15</div><div id="scoreLabel">BALL: 0</div></div>
+  <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
   <div class="question-card">
     <div id="categoryLabel" class="category-label"></div>
     <h2 id="questionText"></h2>
     <div id="options" class="options"></div>
     <div id="explanation" class="explanation"></div>
   </div>
-
   <button class="primary-btn" id="nextBtn" disabled>KEYINGI SAVOL →</button>
 </section>
-
 <section id="result" class="screen">
-  <div class="hero">
-    <div class="eyebrow">SINOV YAKUNLANDI</div>
-    <h1>YOUR <span>RESULT</span></h1>
-    <p class="subtitle">Natijangiz bilan tanishing.</p>
-  </div>
-
+  <div class="hero"><div class="eyebrow">SINOV YAKUNLANDI</div><h1>YOUR <span>RESULT</span></h1><p class="subtitle">Natijangiz bilan tanishing.</p></div>
   <div class="result-card">
-    <div id="scoreCircle" class="score-circle">
-      <div>
-        <strong id="finalScore">0</strong>
-        <span>/ 15 BALL</span>
-      </div>
-    </div>
-
-    <h2 id="rankTitle"></h2>
-    <p id="rankDescription"></p>
-
+    <div id="scoreCircle" class="score-circle"><div><strong id="finalScore">0</strong><span>/ 15 BALL</span></div></div>
+    <h2 id="rankTitle"></h2><p id="rankDescription"></p>
     <div class="result-stats">
-      <div>
-        <strong id="correctCount">0</strong>
-        <span>TO‘G‘RI</span>
-      </div>
-      <div>
-        <strong id="wrongCount">0</strong>
-        <span>XATO</span>
-      </div>
+      <div><strong id="correctCount">0</strong><span>TO‘G‘RI</span></div>
+      <div><strong id="wrongCount">0</strong><span>XATO</span></div>
     </div>
   </div>
-
   <button class="primary-btn" id="shareBtn">NATIJANI ULASHISH ↗</button>
   <button class="secondary-btn" id="restartBtn">QAYTA O‘YNASH</button>
 </section>
 </main>
-
-<footer>
-  POWERED BY AI_ZONA.PRIME.X
-  <br>
-  THINK BEYOND LIMITS
-</footer>
-
-<style>
-.row {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: bold;
-  margin: 20px 0 12px;
-}
-
-.progress-track {
-  height: 6px;
-  background: var(--panel2);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 22px;
-}
-
-.progress-fill {
-  width: 0;
-  height: 100%;
-  background: linear-gradient(90deg, var(--red), var(--red2));
-  transition: width .3s ease;
-}
-
-.question-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 18px;
-}
-
-.category-label {
-  color: var(--red2);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.question-card h2 {
-  font-size: 19px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.options {
-  display: grid;
-  gap: 10px;
-}
-.option-btn {
-  width: 100%;
-  text-align: left;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel2);
-  color: var(--silver);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.option-btn.correct {
-  border-color: var(--green);
-  background: rgba(53,214,154,.12);
-}
-
-.option-btn.wrong {
-  border-color: var(--red);
-  background: rgba(237,41,69,.12);
-}
-
-.option-btn:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
-.explanation {
-  display: none;
-  margin-top: 17px;
-  padding: 14px;
-  border-left: 3px solid var(--red);
-  background: rgba(237,41,69,.07);
-  color: #c5c9d3;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.explanation.show {
-  display: block;
-}
-
-.primary-btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.result-card {
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 25px 18px;
-  margin-bottom: 20px;
-}
-
-.score-circle {
-  width: 155px;
-  height: 155px;
-  border-radius: 50%;
-  margin: 0 auto 22px;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(var(--red) 0deg, #292c39 0deg);
-  position: relative;
-}
-
-.score-circle::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border-radius: 50%;
-  background: var(--panel);
-}
-
-.score-circle div {
-  position: relative;
-  display: grid;
-  gap: 5px;
-}
-
-.score-circle strong {
-  font-size: 42px;
-}
-
-.score-circle span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.result-card h2 {
-  color: var(--red2);
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-.result-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.result-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.result-stats div {
-  background: var(--panel2);
-  border-radius: 10px;
-  padding: 15px;
-}
-
-.result-stats strong {
-  display: block;
-  font-size: 24px;
-  margin-bottom: 5px;
-}
-
-.result-stats span {
-  color: var(--muted);
-  font-size: 10px;
-}
-</style>
+<footer>POWERED BY AI_ZONA.PRIME.X<br>THINK BEYOND LIMITS</footer>
+</div>
 <script>
 const questions = [
-  {
-    category: "SUN’IY INTELLEKT",
-    question: "Sun’iy intellekt modelining trening jarayonida asosiy maqsad nima?",
-    options: [
-      "Faqat ma’lumotlarni saqlash",
-      "Ma’lumotlardan qonuniyatlarni o‘rganib, xatoni kamaytirish",
-      "Internet tezligini oshirish",
-      "Kompyuter xotirasini avtomatik kengaytirish"
-    ],
-    answer: 1,
-    explanation: "Trening jarayonida model ma’lumotlardagi qonuniyatlarni o‘rganadi va o‘z parametrlarini yangilab, xatolikni kamaytirishga harakat qiladi."
-  },
-  {
-    category: "MASHINAVIY O‘RGANISH",
-    question: "Model trening ma’lumotlarida juda yaxshi natija ko‘rsatib, yangi ma’lumotlarda yomon ishlasa, bu qanday muammo?",
-    options: [
-      "Underfitting",
-      "Overfitting",
-      "Encryption",
-      "Compression"
-    ],
-    answer: 1,
-    explanation: "Overfitting — model trening ma’lumotlarini haddan tashqari yodlab olishi va yangi ma’lumotlarga yaxshi umumlashtira olmasligidir."
-  },
-  {
-    category: "NEYRON TARMOQLAR",
-    question: "Neyron tarmog‘idagi vaznlar (weights) qanday vazifani bajaradi?",
-    options: [
-      "Internetga ulanishni boshqaradi",
-      "Kirish signallarining ta’sir darajasini belgilaydi",
-      "Fayllarni siqadi",
-      "Ekran yorqinligini o‘zgartiradi"
-    ],
-    answer: 1,
-    explanation: "Vaznlar neyronlar orasidagi bog‘lanish kuchini ifodalaydi. Trening davomida ular yangilanib, modelning javobiga ta’sir qiladi."
-  },
-  {
-    category: "ALGORITMLAR",
-    question: "Agar algoritmning vaqt murakkabligi O(n²) bo‘lsa, ma’lumotlar soni 2 baravar oshganda, amallar soni taxminan qanday o‘zgaradi?",
-    options: [
-      "2 baravar oshadi",
-      "4 baravar oshadi",
-      "8 baravar oshadi",
-      "O‘zgarmaydi"
-    ],
-    answer: 1,
-    explanation: "O(n²) kvadratik murakkablikni bildiradi. n ikki baravar bo‘lsa, n² qiymati to‘rt baravar bo‘ladi."
-  },
-  {
-    category: "AI XAVFSIZLIGI",
-    question: "AI tizimida 'bias' (tarafkashlik) muammosi nimani anglatadi?",
-    options: [
-      "Modelning juda tez ishlashini",
-      "Natijalarning ayrim guruhlarga nisbatan tizimli ravishda adolatsiz bo‘lishini",
-      "Modelning internetga ulanmasligini",
-      "Ma’lumotlarning hajmi kichikligini"
-    ],
-    answer: 1,
-    explanation: "Bias — ma’lumotlar yoki modeldagi tizimli og‘ish sababli ayrim guruhlar uchun noxolis natijalar yuzaga kelishidir."
-  },
-</script>
-{
-    category: "GENERATIV AI",
-    question: "Generativ sun’iy intellektning asosiy xususiyati qaysi?",
-    options: [
-      "Faqat mavjud fayllarni nusxalash",
-      "Yangi matn, tasvir, audio yoki boshqa kontent yaratish",
-      "Faqat matematik hisoblash",
-      "Kompyuter qurilmalarini ta’mirlash"
-    ],
-    answer: 1,
-    explanation: "Generativ AI o‘rgangan qonuniyatlari asosida yangi kontent yaratishi mumkin. Masalan, matn, rasm, musiqa yoki kod."
-  },
-  {
-    category: "KATTA TIL MODELLARI",
-    question: "LLM modelida token tushunchasi nimani anglatadi?",
-    options: [
-      "Faqat bitta to‘liq gapni",
-      "Matnni qayta ishlashdagi kichik birlikni",
-      "Kompyuterning protsessorini",
-      "Internetdagi foydalanuvchi hisobini"
-    ],
-    answer: 1,
-    explanation: "Token matnning model qayta ishlaydigan birligidir. U butun so‘z, so‘z bo‘lagi yoki tinish belgisi bo‘lishi mumkin."
-  },
-  {
-    category: "MA’LUMOTLAR TAHLILI",
-    question: "AI modelini tekshirish uchun test ma’lumotlari nima sababdan trening ma’lumotlaridan alohida saqlanadi?",
-    options: [
-      "Modelni tezroq yuklash uchun",
-      "Modelning ilgari ko‘rmagan ma’lumotlardagi natijasini xolis baholash uchun",
-      "Fayllar sonini kamaytirish uchun",
-      "Modelga ko‘proq parametr qo‘shish uchun"
-    ],
-    answer: 1,
-    explanation: "Alohida test to‘plami modelning yangi ma’lumotlarga qanchalik yaxshi umumlashtirishini baholashga yordam beradi."
-  },
-  {
-    category: "KOMPYUTER KO‘RISHI",
-    question: "Computer Vision tizimida obyektlarni aniqlash (object detection) va tasvirni tasniflash (image classification) o‘rtasidagi asosiy farq nima?",
-    options: [
-      "Ular mutlaqo bir xil vazifani bajaradi",
-      "Detection obyekt joylashuvini ham aniqlaydi, classification esa tasvir yoki obyekt sinfini belgilaydi",
-      "Classification faqat videoda ishlaydi",
-      "Detection faqat ovozni tahlil qiladi"
-    ],
-    answer: 1,
-    explanation: "Object detection obyektlarning sinfi bilan birga tasvirdagi joylashuvini ham topadi. Classification esa tasvirga tegishli sinfni aniqlaydi."
-  },
-  {
-    category: "AI ETIKASI",
-    question: "Explainable AI (XAI) yondashuvining asosiy maqsadi nima?",
-    options: [
-      "AI modelini yashirin ishlashga majbur qilish",
-      "Model qarorlarini inson tushunishi va tahlil qilishi uchun izohlash",
-      "Modelni internetdan uzish",
-      "Barcha ma’lumotlarni avtomatik o‘chirish"
-    ],
-    answer: 1,
-    explanation: "XAI — sun’iy intellekt qarorlari qanday omillar asosida yuzaga kelganini tushuntirishga yordam beradigan yondashuv."
-  },
- {
-    category: "ROBOTOTEXNIKA",
-    question: "Robototexnikada sensorlarning asosiy vazifasi nima?",
-    options: [
-      "Robotga atrof-muhit haqida ma’lumot berish",
-      "Robotning tashqi ko‘rinishini bezash",
-      "Batareyani cheksiz quvvatlash",
-      "Robot dasturini avtomatik tarjima qilish"
-    ],
-    answer: 0,
-    explanation: "Sensorlar masofa, harorat, yorug‘lik yoki harakat kabi signallarni o‘lchab, robotga atrof-muhitni anglashga yordam beradi."
-  },
-  {
-    category: "CHUQUR O‘RGANISH",
-    question: "Backpropagation algoritmi neyron tarmoqlarda nima uchun ishlatiladi?",
-    options: [
-      "Tasvirlarni ekranda ko‘rsatish uchun",
-      "Xatolik gradientini hisoblab, vaznlarni yangilash uchun",
-      "Internet tezligini o‘lchash uchun",
-      "Ma’lumotlarni parol bilan himoyalash uchun"
-    ],
-    answer: 1,
-    explanation: "Backpropagation xatolik signalini tarmoq bo‘ylab orqaga uzatib, vaznlarni qanday o‘zgartirish kerakligini hisoblashga yordam beradi."
-  },
-  {
-    category: "KATTA MA’LUMOTLAR",
-    question: "Big Data sohasidagi '3V' tushunchasi qaysi uchta xususiyatni anglatadi?",
-    options: [
-      "Value, Vision, Voice",
-      "Volume, Velocity, Variety",
-      "Version, Vector, Variable",
-      "Virtual, Visual, Verified"
-    ],
-    answer: 1,
-    explanation: "3V — Volume (hajm), Velocity (tezlik) va Variety (xilma-xillik). Bu katta ma’lumotlarning uchta asosiy xususiyatidir."
-  },
-  {
-    category: "AI MODELLARI",
-    question: "Transformer arxitekturasidagi attention mexanizmi qanday vazifani bajaradi?",
-    options: [
-      "Matndagi barcha so‘zlarni bir xil ahamiyatda ko‘radi",
-      "Kontekstdagi muhim qismlarga turlicha e’tibor qaratadi",
-      "Faqat rasmlarni siqadi",
-      "Modelni elektr energiyasidan uzadi"
-    ],
-    answer: 1,
-    explanation: "Attention mexanizmi modelga ma’lumotning turli qismlari orasidagi bog‘liqlikni hisobga olish va muhim qismlarga ko‘proq e’tibor berish imkonini beradi."
-  },
-  {
-    category: "KELAJAK TEXNOLOGIYALARI",
-    question: "AGI (Artificial General Intelligence) tushunchasi nimani anglatadi?",
-    options: [
-      "Faqat shaxmat o‘ynaydigan dastur",
-      "Turli intellektual vazifalarni keng doirada bajara oladigan umumiy sun’iy intellekt g‘oyasi",
-      "Oddiy ma’lumotlar bazasi",
-      "Faqat ovozni matnga aylantiruvchi tizim"
-    ],
-    answer: 1,
-    explanation: "AGI — insonnikiga yaqin keng qamrovli intellektual qobiliyatlarga ega bo‘lishi mumkin bo‘lgan umumiy sun’iy intellekt tushunchasi. Hozircha bu erishilgan texnologik natija emas, balki tadqiqot yo‘nalishidir."
-  }
+{category:"SUN’IY INTELLEKT",question:"Sun’iy intellekt modelining trening jarayonida asosiy maqsad nima?",options:["Faqat ma’lumotlarni saqlash","Ma’lumotlardan qonuniyatlarni o‘rganib, xatoni kamaytirish","Internet tezligini oshirish","Kompyuter xotirasini avtomatik kengaytirish"],answer:1,explanation:"Trening jarayonida model ma’lumotlardagi qonuniyatlarni o‘rganadi va o‘z parametrlarini yangilab, xatolikni kamaytirishga harakat qiladi."},
+{category:"MASHINAVIY O‘RGANISH",question:"Model trening ma’lumotlarida juda yaxshi natija ko‘rsatib, yangi ma’lumotlarda yomon ishlasa, bu qanday muammo?",options:["Underfitting","Overfitting","Encryption","Compression"],answer:1,explanation:"Overfitting — model trening ma’lumotlarini haddan tashqari yodlab olishi va yangi ma’lumotlarga yaxshi umumlashtira olmasligidir."},
+{category:"NEYRON TARMOQLAR",question:"Neyron tarmog‘idagi vaznlar (weights) qanday vazifani bajaradi?",options:["Internetga ulanishni boshqaradi","Kirish signallarining ta’sir darajasini belgilaydi","Fayllarni siqadi","Ekran yorqinligini o‘zgartiradi"],answer:1,explanation:"Vaznlar neyronlar orasidagi bog‘lanish kuchini ifodalaydi. Trening davomida ular yangilanib, modelning javobiga ta’sir qiladi."},
+{category:"ALGORITMLAR",question:"Agar algoritmning vaqt murakkabligi O(n²) bo‘lsa, ma’lumotlar soni 2 baravar oshganda, amallar soni taxminan qanday o‘zgaradi?",options:["2 baravar oshadi","4 baravar oshadi","8 baravar oshadi","O‘zgarmaydi"],answer:1,explanation:"O(n²) kvadratik murakkablikni bildiradi. n ikki baravar bo‘lsa, n² qiymati to‘rt baravar bo‘ladi."},
+{category:"AI XAVFSIZLIGI",question:"AI tizimida 'bias' (tarafkashlik) muammosi nimani anglatadi?",options:["Modelning juda tez ishlashini","Natijalarning ayrim guruhlarga nisbatan tizimli ravishda adolatsiz bo‘lishini","Modelning internetga ulanmasligini","Ma’lumotlarning hajmi kichikligini"],answer:1,explanation:"Bias — ma’lumotlar yoki modeldagi tizimli og‘ish sababli ayrim guruhlar uchun noxolis natijalar yuzaga kelishidir."},
+{category:"GENERATIV AI",question:"Generativ sun’iy intellektning asosiy xususiyati qaysi?",options:["Faqat mavjud fayllarni nusxalash","Yangi matn, tasvir, audio yoki boshqa kontent yaratish","Faqat matematik hisoblash","Kompyuter qurilmalarini ta’mirlash"],answer:1,explanation:"Generativ AI o‘rgangan qonuniyatlari asosida yangi kontent yaratishi mumkin. Masalan, matn, rasm, musiqa yoki kod."},
+{category:"KATTA TIL MODELLARI",question:"LLM modelida token tushunchasi nimani anglatadi?",options:["Faqat bitta to‘liq gapni","Matnni qayta ishlashdagi kichik birlikni","Kompyuterning protsessorini","Internetdagi foydalanuvchi hisobini"],answer:1,explanation:"Token matnning model qayta ishlaydigan birligidir. U butun so‘z, so‘z bo‘lagi yoki tinish belgisi bo‘lishi mumkin."},
+{category:"MA’LUMOTLAR TAHLILI",question:"AI modelini tekshirish uchun test ma’lumotlari nima sababdan trening ma’lumotlaridan alohida saqlanadi?",options:["Modelni tezroq yuklash uchun","Modelning ilgari ko‘rmagan ma’lumotlardagi natijasini xolis baholash uchun","Fayllar sonini kamaytirish uchun","Modelga ko‘proq parametr qo‘shish uchun"],answer:1,explanation:"Alohida test to‘plami modelning yangi ma’lumotlarga qanchalik yaxshi umumlashtirishini baholashga yordam beradi."},
+{category:"KOMPYUTER KO‘RISHI",question:"Computer Vision tizimida obyektlarni aniqlash (object detection) va tasvirni tasniflash (image classification) o‘rtasidagi asosiy farq nima?",options:["Ular mutlaqo bir xil vazifani bajaradi","Detection obyekt joylashuvini ham aniqlaydi, classification esa tasvir yoki obyekt sinfini belgilaydi","Classification faqat videoda ishlaydi","Detection faqat ovozni tahlil qiladi"],answer:1,explanation:"Object detection obyektlarning sinfi bilan birga tasvirdagi joylashuvini ham topadi. Classification esa tasvirga tegishli sinfni aniqlaydi."},
+{category:"AI ETIKASI",question:"Explainable AI (XAI) yondashuvining asosiy maqsadi nima?",options:["AI modelini yashirin ishlashga majbur qilish","Model qarorlarini inson tushunishi va tahlil qilishi uchun izohlash","Modelni internetdan uzish","Barcha ma’lumotlarni avtomatik o‘chirish"],answer:1,explanation:"XAI — sun’iy intellekt qarorlari qanday omillar asosida yuzaga kelganini tushuntirishga yordam beradigan yondashuv."},
+{category:"ROBOTOTEXNIKA",question:"Robototexnikada sensorlarning asosiy vazifasi nima?",options:["Robotga atrof-muhit haqida ma’lumot berish","Robotning tashqi ko‘rinishini bezash","Batareyani cheksiz quvvatlash","Robot dasturini avtomatik tarjima qilish"],answer:0,explanation:"Sensorlar masofa, harorat, yorug‘lik yoki harakat kabi signallarni o‘lchab, robotga atrof-muhitni anglashga yordam beradi."},
+{category:"CHUQUR O‘RGANISH",question:"Backpropagation algoritmi neyron tarmoqlarda nima uchun ishlatiladi?",options:["Tasvirlarni ekranda ko‘rsatish uchun","Xatolik gradientini hisoblab, vaznlarni yangilash uchun","Internet tezligini o‘lchash uchun","Ma’lumotlarni parol bilan himoyalash uchun"],answer:1,explanation:"Backpropagation xatolik signalini tarmoq bo‘ylab orqaga uzatib, vaznlarni qanday o‘zgartirish kerakligini hisoblashga yordam beradi."},
+{category:"KATTA MA’LUMOTLAR",question:"Big Data sohasidagi '3V' tushunchasi qaysi uchta xususiyatni anglatadi?",options:["Value, Vision, Voice","Volume, Velocity, Variety","Version, Vector, Variable","Virtual, Visual, Verified"],answer:1,explanation:"3V — Volume (hajm), Velocity (tezlik) va Variety (xilma-xillik). Bu katta ma’lumotlarning uchta asosiy xususiyatidir."},
+{category:"AI MODELLARI",question:"Transformer arxitekturasidagi attention mexanizmi qanday vazifani bajaradi?",options:["Matndagi barcha so‘zlarni bir xil ahamiyatda ko‘radi","Kontekstdagi muhim qismlarga turlicha e’tibor qaratadi","Faqat rasmlarni siqadi","Modelni elektr energiyasidan uzadi"],answer:1,explanation:"Attention mexanizmi modelga ma’lumotning turli qismlari orasidagi bog‘liqlikni hisobga olish va muhim qismlarga ko‘proq e’tibor berish imkonini beradi."},
+{category:"KELAJAK TEXNOLOGIYALARI",question:"AGI (Artificial General Intelligence) tushunchasi nimani anglatadi?",options:["Faqat shaxmat o‘ynaydigan dastur","Turli intellektual vazifalarni keng doirada bajara oladigan umumiy sun’iy intellekt g‘oyasi","Oddiy ma’lumotlar bazasi","Faqat ovozni matnga aylantiruvchi tizim"],answer:1,explanation:"AGI — insonnikiga yaqin keng qamrovli intellektual qobiliyatlarga ega bo‘lishi mumkin bo‘lgan umumiy sun’iy intellekt tushunchasi. Hozircha bu erishilgan texnologik natija emas, balki tadqiqot yo‘nalishidir."}
 ];
 
-const state = {
-  index: 0,
-  score: 0,
-  answered: false
-};
-
-function getElement(id) {
-  return document.getElementById(id);
+const state={index:0,score:0,answered:false};
+const getElement=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));getElement(id).classList.add("active");}
+function startGame(){state.index=0;state.score=0;state.answered=false;showScreen("quiz");renderQuestion();}
+function renderQuestion(){
+ const q=questions[state.index];state.answered=false;
+ getElement("questionCount").textContent=`SAVOL ${state.index+1} / ${questions.length}`;
+ getElement("scoreLabel").textContent=`BALL: ${state.score}`;
+ getElement("progressFill").style.width=`${(state.index+1)/questions.length*100}%`;
+ getElement("categoryLabel").textContent=q.category;
+ getElement("questionText").textContent=q.question;
+ getElement("explanation").textContent="";getElement("explanation").classList.remove("show");
+ const optionsBox=getElement("options");optionsBox.innerHTML="";
+ q.options.forEach((option,index)=>{
+  const button=document.createElement("button");button.className="option-btn";
+  button.textContent=String.fromCharCode(65+index)+". "+option;
+  button.addEventListener("click",()=>chooseAnswer(index));optionsBox.appendChild(button);
+ });
+ getElement("nextBtn").disabled=true;
+ getElement("nextBtn").textContent=state.index===questions.length-1?"NATIJANI KO‘RISH →":"KEYINGI SAVOL →";
 }
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(function(screen) {
-    screen.classList.remove("active");
-  });
-  getElement(id).classList.add("active");
+function chooseAnswer(selectedIndex){
+ if(state.answered)return;state.answered=true;
+ const q=questions[state.index];const buttons=getElement("options").querySelectorAll(".option-btn");
+ buttons.forEach((button,index)=>{button.disabled=true;if(index===q.answer)button.classList.add("correct");if(index===selectedIndex&&selectedIndex!==q.answer)button.classList.add("wrong");});
+ if(selectedIndex===q.answer)state.score++;
+ getElement("scoreLabel").textContent=`BALL: ${state.score}`;
+ getElement("explanation").textContent=(selectedIndex===q.answer?"✓ TO‘G‘RI JAVOB! ":"✕ NOTO‘G‘RI JAVOB. ")+"To‘g‘ri javob: "+q.options[q.answer]+". "+q.explanation;
+ getElement("explanation").classList.add("show");getElement("nextBtn").disabled=false;
 }
-
-function startGame() {
-  state.index = 0;
-  state.score = 0;
-  state.answered = false;
-  showScreen("quiz");
-  renderQuestion();
+function nextQuestion(){if(!state.answered)return;if(state.index<questions.length-1){state.index++;renderQuestion();}else{showResult();}}
+function getRank(points){
+ if(points>=14)return["AI MASTER","Ajoyib natija! Siz sun’iy intellekt va texnologiyalar bo‘yicha juda kuchli bilimga egasiz."];
+ if(points>=11)return["GENIUS MIND","Juda yaxshi! Siz murakkab tushunchalarni yaxshi anglaysiz."];
+ if(points>=8)return["TECH EXPLORER","Yaxshi natija! Bilimingiz mustahkam, lekin yanada rivojlantirish mumkin."];
+ if(points>=5)return["AI LEARNER","Sizda yaxshi boshlang‘ich bilim bor. Yangi bilimlarni o‘rganishda davom eting."];
+ return["BEGINNER","Har qanday mutaxassis birinchi qadamdan boshlaydi. O‘rganishda davom eting!"];
 }
-
-function renderQuestion() {
-  const q = questions[state.index];
-  state.answered = false;
-
-  getElement("questionCount").textContent =
-    "SAVOL " + (state.index + 1) + " / " + questions.length;
-
-  getElement("scoreLabel").textContent = "BALL: " + state.score;
-
-  getElement("progressFill").style.width =
-    ((state.index + 1) / questions.length * 100) + "%";
-
-  getElement("categoryLabel").textContent = q.category;
-  getElement("questionText").textContent = q.question;
-  getElement("explanation").textContent = "";
-  getElement("explanation").classList.remove("show");
-
-  const optionsBox = getElement("options");
-  optionsBox.innerHTML = "";
-
-  q.options.forEach(function(option, index) {
-    const button = document.createElement("button");
-    button.className = "option-btn";
-    button.textContent = String.fromCharCode(65 + index) + ". " + option;
-    button.addEventListener("click", function() {
-      chooseAnswer(index);
-    });
-    optionsBox.appendChild(button);
-  });
-getElement("nextBtn").disabled = true;
-  getElement("nextBtn").textContent =
-    state.index === questions.length - 1
-      ? "NATIJANI KO‘RISH →"
-      : "KEYINGI SAVOL →";
+function showResult(){
+ showScreen("result");const rank=getRank(state.score);const percentage=state.score/questions.length*100;
+ getElement("finalScore").textContent=state.score;getElement("rankTitle").textContent=rank[0];getElement("rankDescription").textContent=rank[1];
+ getElement("correctCount").textContent=state.score;getElement("wrongCount").textContent=questions.length-state.score;
+ getElement("scoreCircle").style.background=`conic-gradient(var(--red) ${percentage*3.6}deg,#292c39 0deg)`;
 }
- function chooseAnswer(selectedIndex) {
-  if (state.answered) return;
-
-  state.answered = true;
-
-  const q = questions[state.index];
-  const buttons = getElement("options").querySelectorAll(".option-btn");
-
-  buttons.forEach(function(button, index) {
-    button.disabled = true;
-
-    if (index === q.answer) {
-      button.classList.add("correct");
-    }
-
-    if (index === selectedIndex && selectedIndex !== q.answer) {
-      button.classList.add("wrong");
-    }
-  });
-
-  if (selectedIndex === q.answer) {
-    state.score++;
-  }
-
-  getElement("scoreLabel").textContent = "BALL: " + state.score;
-
-  getElement("explanation").textContent =
-    (selectedIndex === q.answer ? "✓ TO‘G‘RI JAVOB! " : "✕ NOTO‘G‘RI JAVOB. ") +
-    "To‘g‘ri javob: " + q.options[q.answer] + ". " +
-    q.explanation;
-
-  getElement("explanation").classList.add("show");
-  getElement("nextBtn").disabled = false;
+async function shareResult(){
+ const rank=getRank(state.score);const message=`💎 THE AI CHALLENGE\nAI_ZONA.PRIME.X sinovida natijam: ${state.score}/${questions.length}\nDarajam: ${rank[0]}\nSiz ham bilimingizni sinab ko‘ring!`;
+ const url=window.location.href;
+ try{
+  if(navigator.share){await navigator.share({title:"THE AI CHALLENGE",text:message,url});}
+  else{window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(message),"_blank","noopener");}
+ }catch(error){
+  if(error.name!=="AbortError")window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(message),"_blank","noopener");
+ }
 }
-
-function nextQuestion() {
-  if (!state.answered) return;
-
-  if (state.index < questions.length - 1) {
-    state.index++;
-    renderQuestion();
-  } else {
-    showResult();
-  }
-}
-
-function getRank(points) {
-  if (points >= 14) {
-    return [
-      "AI MASTER",
-      "Ajoyib natija! Siz sun’iy intellekt va texnologiyalar bo‘yicha juda kuchli bilimga egasiz."
-    ];
-  }
-
-  if (points >= 11) {
-    return [
-      "GENIUS MIND",
-      "Juda yaxshi! Siz murakkab tushunchalarni yaxshi anglaysiz."
-    ];
-  }
-
-  if (points >= 8) {
-    return [
-      "TECH EXPLORER",
-      "Yaxshi natija! Bilimingiz mustahkam, lekin yanada rivojlantirish mumkin."
-    ];
-  }
-
-  if (points >= 5) {
-    return [
-      "AI LEARNER",
-      "Sizda yaxshi boshlang‘ich bilim bor. Yangi bilimlarni o‘rganishda davom eting."
-    ];
-  }
-
-  return [
-    "BEGINNER",
-    "Har qanday mutaxassis birinchi qadamdan boshlaydi. O‘rganishda davom eting!"
-  ];
-}
-
-function showResult() {
-  showScreen("result");
-
-  const rank = getRank(state.score);
-  const percentage = (state.score / questions.length) * 100;
-
-  getElement("finalScore").textContent = state.score;
-  getElement("rankTitle").textContent = rank[0];
-  getElement("rankDescription").textContent = rank[1];
-
-  getElement("correctCount").textContent = state.score;
-  getElement("wrongCount").textContent = questions.length - state.score;
-
-  getElement("scoreCircle").style.background =
-    "conic-gradient(var(--red) " +
-    (percentage * 3.6) +
-    "deg, #292c39 0deg)";
-}
-
-async function shareResult() {
-  const rank = getRank(state.score);
-
-  const message =
-    "💎 THE AI CHALLENGE\n" +
-    "AI_ZONA.PRIME.X sinovida natijam: " +
-    state.score + "/15\n" +
-    "Darajam: " + rank[0] + "\n" +
-    "Siz ham bilimingizni sinab ko‘ring!";
-
-  const url = window.location.href;
-
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title: "THE AI CHALLENGE",
-        text: message,
-        url: url
-      });
-    } else {
-      const telegramUrl =
-        "https://t.me/share/url?url=" +
-        encodeURIComponent(url) +
-        "&text=" +
-        encodeURIComponent(message);
-
-      window.open(telegramUrl, "_blank");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      const telegramUrl =
-        "https://t.me/share/url?url=" +
-        encodeURIComponent(url) +
-        "&text=" +
-        encodeURIComponent(message);
-
-      window.open(telegramUrl, "_blank");
-    }
-  }
-}
-
-getElement("startBtn").addEventListener("click", startGame);
-getElement("nextBtn").addEventListener("click", nextQuestion);
-getElement("restartBtn").addEventListener("click", startGame);
-getElement("shareBtn").addEventListener("click", shareResult);
-
+getElement("startBtn").addEventListener("click",startGame);
+getElement("nextBtn").addEventListener("click",nextQuestion);
+getElement("restartBtn").addEventListener("click",startGame);
+getElement("shareBtn").addEventListener("click",shareResult);
 </script>
-</div>
 </body>
 </html>
